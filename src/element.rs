@@ -1,6 +1,10 @@
 use roxmltree::Node;
 
-use crate::{parsing::{check_property_name, parse_properties}, spec_definitions::HOCR_ELEMENTS, HOCRParserError, Result};
+use crate::{
+    parsing::{check_property_name, parse_properties},
+    spec_definitions::HOCR_ELEMENTS,
+    HOCRParserError, Result,
+};
 
 /// Represents an hOCR element, borrowing its contents from the XML string.
 #[derive(Debug, Clone)]
@@ -35,7 +39,7 @@ impl<'a> ElementBorrowed<'a> {
         let properties = parse_properties(prop);
 
         for (name, _) in &properties {
-            if check_property_name(&name) {
+            if !check_property_name(&name) {
                 let pos = n.document().text_pos_at(n.range().start);
                 return Err(HOCRParserError::UnknownProperty(pos));
             }
